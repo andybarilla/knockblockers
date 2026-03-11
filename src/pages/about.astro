@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="About" description="About the Knock Blockers - Ska punk from Colorado Springs">
+    <h1>About</h1>
+
+    <p><strong>The Knock Blockers</strong> combine their assorted ska influences
+    including first wave, two-tone, and punk ska as well as other genres such as
+    rockabilly and swing to come up with their skankabilly sound. They've
+    opened for national acts such as Reverend Horton Heat, The Toasters,
+    Voodoo Glow Skulls, Reel Big Fish, and Three Bad Jacks.</p>
+
+    <p>In November of 2017, they released their first EP, Rocket Surgery.</p>
+
+    <div class="video-wrapper my-4">
+        <iframe
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            src="https://www.youtube.com/embed/videoseries?list=PLpI0p-m739kFGI-stK1ZJ11eid1ailnBO"
+            title="Knock Blockers Videos"
+        ></iframe>
+    </div>
+
+    <p><strong>The Knock Blockers</strong> are Andy on bass, Courtney on keys,
+    Paul on the drums, Phil on guitar, and the collective Loafer Brigade in the
+    horn section (bone, sax, and trumpet). They formed in Colorado Springs in
+    2017.</p>
+
+    <p>Follow <a rel="me" href="https://skastodon.com/@knockblockers">Knock Blockers</a>
+    and <a rel="me" href="https://skastodon.com/@grampska">Andy</a> on Mastodon.
+    Listen on <a href="http://knockblockers.bandcamp.com">Bandcamp</a>.</p>
+</Layout>
+
+<style>
+    .video-wrapper {
+        position: relative;
+        padding-bottom: 56.25%;
+        padding-top: 30px;
+        height: 0;
+        overflow: hidden;
+    }
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+</style>
