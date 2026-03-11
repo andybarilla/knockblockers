@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ShowsCalendar from '../components/ShowsCalendar.astro';
+---
+<Layout title="Shows" description="Upcoming and past Knock Blockers shows">
+    <h1>Events</h1>
+
+    <h2>Upcoming Shows</h2>
+    <ShowsCalendar upcoming={true} calendarBgColor="bg-red-600" />
+
+    <h2 class="mt-8">Past Shows</h2>
+    <ShowsCalendar upcoming={false} calendarBgColor="bg-gray-600" />
+</Layout>
