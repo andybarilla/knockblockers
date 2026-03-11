@@ -90,7 +90,7 @@ Keep the current knockblockers.com brand identity but adopt subtle modern touche
 
 ### Distinctive Styling (ported from current site)
 
-- **H1:** Diagonal stripe background using repeating-linear-gradient (45deg, alternating `#BE1E2D` and darker red stripes, ~10px width), white text with `-webkit-text-stroke: 1px black`, text-shadow for depth
+- **H1:** Houndstooth/checkerboard diagonal pattern using four overlapping `linear-gradient(45deg/-45deg)` layers with black on a `#BE1E2D` red background (50px tiles), white text with `-webkit-text-stroke: 1px black`, text-shadow for depth. Pattern copied directly from current site's `main.css`.
 - **H2:** `background: #000`, `color: #fff`, padding
 - **Nav:** `background: linear-gradient(to right, #A00D1F, #BE1E2D)`, white text
 
@@ -132,8 +132,9 @@ Keep the current knockblockers.com brand identity but adopt subtle modern touche
 ### Bandcamp (Music)
 
 - **Album ID:** `3574260179`
-- **Embed URL:** `https://bandcamp.com/EmbeddedPlayer/album=3574260179/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/`
+- **Embed URL:** `https://bandcamp.com/EmbeddedPlayer/album=3574260179/size=large/bgcol=ffffff/linkcol=BE1E2D/tracklist=true/transparent=true/`
 - **Dimensions:** 350px wide, 470px tall
+- Note: `linkcol` changed from original blue (`0687f5`) to brand red (`BE1E2D`), and `tracklist` enabled for better UX
 - **Album link:** `http://knockblockers.bandcamp.com/album/rocket-surgery`
 
 ### YouTube (Videos + About)
