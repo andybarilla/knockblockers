@@ -1,0 +1,18 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Post from '../../components/Post.astro';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+    const posts = await getCollection('blog');
+    return posts.map(post => ({
+        params: { id: post.id },
+    }));
+}
+
+const { id } = Astro.params;
+const post = await getEntry('blog', id);
+---
+<Layout title={post?.data.title} description={post?.data.description}>
+    <Post id={id} />
+</Layout>
