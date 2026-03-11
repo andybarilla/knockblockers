@@ -1,0 +1,29 @@
+---
+import logo from '../assets/simplelogo.png';
+import { Image } from 'astro:assets';
+---
+<section class="hero-section relative flex items-center justify-center bg-black text-white overflow-hidden" style="min-height: 60vh;">
+    <div class="hero-content text-center z-10 px-4">
+        <Image src={logo} alt="Knock Blockers" width={500} class="mx-auto mb-6 max-w-full h-auto" />
+        <p class="text-lg text-gray-300 mb-8">Ska punk from Colorado Springs</p>
+        <div class="flex gap-4 justify-center flex-wrap">
+            <a href="/shows" class="hero-btn-primary px-6 py-3 rounded font-bold text-white transition-all duration-200">
+                Upcoming Shows
+            </a>
+            <a href="/music" class="hero-btn-secondary px-6 py-3 rounded font-bold border-2 border-white text-white transition-all duration-200 hover:bg-white hover:text-black">
+                Listen
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-btn-primary {
+        background: linear-gradient(90deg, #A00D1F, #BE1E2D);
+    }
+    .hero-btn-primary:hover {
+        background: linear-gradient(90deg, #BE1E2D, #A00D1F);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(190, 30, 45, 0.4);
+    }
+</style>
