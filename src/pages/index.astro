@@ -1,7 +1,42 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Sidebar from "../components/Sidebar.astro";
+import { getCollection } from 'astro:content';
+import Post from "../components/Post.astro";
+import Hero from "../components/Hero.astro";
+
+const allPosts = (await getCollection('blog'))
+    .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 ---
-<Layout title="Home" description="Knock Blockers - Ska punk from Colorado Springs">
-    <h1>Knock Blockers</h1>
-    <p>Site coming soon.</p>
-</Layout>
+<!doctype html>
+<html lang="en">
+<head>
+    <BaseHead title="Knock Blockers" description="Ska punk from Colorado Springs" />
+</head>
+<body>
+
+<!-- Full-width Hero Section -->
+<Hero/>
+
+<div id="navigation-start">
+    <Header showLogo={false}/>
+</div>
+
+<!-- Regular content with sidebar layout -->
+<div class="flex flex-col lg:flex-row">
+    <div class="p-5 lg:max-w-6xl md:max-w-4xl w-full mx-auto">
+        {allPosts.map((post, index) => (
+            <div style={`animation-delay: ${index * 0.1}s`}>
+                <Post id={post.id} />
+            </div>
+        ))}
+    </div>
+    <div class="w-full lg:w-72 px-5 lg:px-0">
+        <Sidebar/>
+    </div>
+</div>
+
+</body>
+</html>
