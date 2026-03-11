@@ -1,0 +1,47 @@
+---
+import Navigation from './Navigation.astro';
+import logo from '../assets/simplelogo.png';
+import { Image } from 'astro:assets';
+
+interface Props {
+    showLogo?: boolean;
+}
+
+const { showLogo = true } = Astro.props;
+---
+<header id="site-header" class="transition-all duration-300">
+    {showLogo && (
+        <div class="logo-container flex justify-center py-4">
+            <a href="/">
+                <Image src={logo} alt="Knock Blockers" width={400} class="max-w-full h-auto" />
+            </a>
+        </div>
+    )}
+    <Navigation />
+</header>
+
+<script>
+    function initHeader() {
+        const header = document.getElementById('site-header');
+        if (!header) return;
+
+        const scrollThreshold = 200;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > scrollThreshold) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        }, { passive: true });
+    }
+
+    document.addEventListener('DOMContentLoaded', initHeader);
+    document.addEventListener('astro:page-load', initHeader);
+</script>
+
+<style>
+    .header-scrolled {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+</style>
