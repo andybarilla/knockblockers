@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Videos" description="Watch Knock Blockers videos">
+    <h1>Videos</h1>
+    <div class="videos-container my-4">
+        <div class="video-wrapper">
+            <iframe
+                allow="autoplay; encrypted-media"
+                allowfullscreen
+                src="https://www.youtube.com/embed/videoseries?list=PLpI0p-m739kFGI-stK1ZJ11eid1ailnBO"
+                title="Knock Blockers Videos"
+            ></iframe>
+        </div>
+    </div>
+</Layout>
+
+<style>
+    .video-wrapper {
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        margin-top: 0.5em;
+    }
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+</style>
