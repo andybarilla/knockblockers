@@ -1,0 +1,89 @@
+---
+import {getEntry, render} from 'astro:content';
+import {
+    FacebookShareButton,
+    RedditShareButton,
+    ThreadsShareButton,
+    TwitterShareButton,
+    WhatsAppShareButton,
+    BlueskyShareButton,
+    SocialShare
+} from "astro-social-share";
+
+const {id} = Astro.props;
+const BUTTONS = [
+    FacebookShareButton,
+    TwitterShareButton,
+    RedditShareButton,
+    WhatsAppShareButton,
+    ThreadsShareButton,
+    BlueskyShareButton
+];
+
+const post = await getEntry('blog', id);
+const {Content} = await render(post);
+---
+<div class="post-card border border-gray-200 rounded-lg p-6 mb-6 bg-white transition-all duration-300 hover-lift">
+    <div class="text-2xl font-bold text-center mb-2">
+        <a href={`/posts/${post?.id}`} class="text-kb-red hover:text-kb-red-dark transition-colors duration-200 font-display">
+            {post?.data.title}
+        </a>
+    </div>
+    <div class="text-sm text-gray-500 text-center mb-6">{new Date(post?.data?.pubDate).toLocaleDateString()}</div>
+
+    <div class="post-content">
+        <Content/>
+    </div>
+
+    <div class="flex justify-center gap-2 pt-6 border-t border-gray-200 mt-6">
+        <span class="text-gray-400 text-sm">Share</span>
+        <SocialShare
+            buttons={BUTTONS}
+            description={post?.data?.description}
+            title={post?.data?.title} />
+    </div>
+</div>
+
+<style>
+    .post-card:hover {
+        border-color: #BE1E2D;
+    }
+
+    .post-content :global(p) {
+        margin-bottom: 0.5rem;
+        color: #333333;
+    }
+
+    .post-content :global(a) {
+        color: #BE1E2D;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s;
+    }
+
+    .post-content :global(a:hover) {
+        border-bottom-color: #BE1E2D;
+    }
+</style>
+
+<slot name="astro-social-share-css">
+    <style is:global>
+        .astro-social-share {
+            margin: 0;
+            height: 18px;
+        }
+        .astro-social-share a {
+            text-decoration: none;
+            margin-right: 10px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            display: inline-block;
+        }
+        .astro-social-share a:hover {
+            transform: translateY(-2px);
+            opacity: 0.8;
+        }
+        .astro-social-share svg {
+            height: 18px;
+            fill: #333333;
+        }
+    </style>
+</slot>
