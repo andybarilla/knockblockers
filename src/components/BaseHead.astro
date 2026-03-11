@@ -1,0 +1,23 @@
+---
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const { title = 'Knock Blockers', description = 'Ska punk from Colorado Springs' } = Astro.props;
+const pageTitle = title === 'Knock Blockers' ? title : `${title} - Knock Blockers`;
+---
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta name="generator" content={Astro.generator}/>
+<title>{pageTitle}</title>
+<meta name="description" content={description}/>
+<meta property="og:title" content={pageTitle}/>
+<meta property="og:description" content={description}/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Libre+Franklin:wght@900&display=swap" rel="stylesheet">
+<ClientRouter />
