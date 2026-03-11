@@ -6,12 +6,14 @@ interface Props {
     description?: string;
 }
 
-const { title = 'Knock Blockers', description = 'Ska punk from Colorado Springs' } = Astro.props;
+const { title = 'Knock Blockers', description = 'Ska with a punk problem — from Colorado Springs' } = Astro.props;
 const pageTitle = title === 'Knock Blockers' ? title : `${title} - Knock Blockers`;
 ---
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width"/>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32"/>
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16"/>
 <meta name="generator" content={Astro.generator}/>
 <title>{pageTitle}</title>
 <meta name="description" content={description}/>
